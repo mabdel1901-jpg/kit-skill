@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA do Zero em 1 Tarde · o guia do Kit</title>
+<meta name="description" content="Aprenda a usar o ChatGPT e o Gemini grátis em 1 tarde, com 30 pedidos prontos para copiar e colar. A partir de R$ 27, pagamento único, 7 dias de garantia.">
+<meta property="og:title" content="IA do Zero em 1 Tarde">
+<meta property="og:description" content="30 pedidos prontos para o ChatGPT e o Gemini grátis. A partir de R$ 27, pagamento único.">
+<meta property="og:image" content="img/capa.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..900&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<!-- CHECKOUT da Cakto: troque os 2 links quando as ofertas estiverem criadas.
+     BASICO = só o guia (R$ 27). COMPLETO = guia + 2 bônus (R$ 37). -->
+<script>
+window.CHECKOUT_BASICO = "#checkout-basico-pendente";
+window.CHECKOUT_COMPLETO = "#checkout-completo-pendente";
+</script>
+<style>
+:root{--papel:#F7F0E4;--branco:#FFFDF8;--tinta:#16293A;--tinta2:#43535E;--linha:#E3D7C3;
+--lar:#E8743B;--lar3:#B4501F;--lar2:#FFE3CF;--verde:#16A34A;--verde3:#0F7A36;--verde2:#DCF5E4;--verm:#D23B2F;--verm2:#FBE3E0;--amar:#FFD84D;
+--serif:"Fraunces",Georgia,serif;--sans:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;--mao:"Caveat","Segoe Print",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:var(--sans);font-size:18px;line-height:1.5;color:var(--tinta);background:var(--branco);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.w{max-width:1060px;margin:0 auto;padding:0 20px}
+.estreito{max-width:760px}
+section{padding:64px 0}
+h1,h2,h3{font-family:var(--serif);line-height:1.04;letter-spacing:-.6px}
+h2{font-size:clamp(31px,6.4vw,50px);font-weight:900;margin-bottom:16px}
+h3{font-size:22px;font-weight:800}
+.c{text-align:center}
+.kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--lar3);margin-bottom:12px}
+.lead{font-size:20px;color:var(--tinta2)}
+.mk{background:linear-gradient(transparent 55%,var(--amar) 55% 92%,transparent 92%);padding:0 2px}
+.risc{text-decoration:line-through;text-decoration-thickness:2px;color:#8A949B}
+.campo{background:var(--lar2);color:var(--lar3);font-weight:700;border-radius:4px;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* barra de lançamento */
+.lanc{position:sticky;top:0;z-index:20;background:var(--verm);color:#fff;text-align:center;font-size:15px;font-weight:700;padding:9px 14px;line-height:1.3}
+.lanc b{background:#fff;color:var(--verm);border-radius:4px;padding:0 6px;margin-right:6px}
+
+/* botão */
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;font-size:21px;letter-spacing:.2px;
+  padding:18px 28px;border-radius:14px;box-shadow:0 6px 0 var(--verde3),0 14px 30px rgba(22,163,74,.35);transition:transform .12s ease,box-shadow .12s ease;min-height:64px;text-align:center;text-transform:uppercase;line-height:1.15;width:100%;max-width:520px}
+.btn small{font-size:14px;font-weight:400;text-transform:none;opacity:.92;margin-top:4px;letter-spacing:0}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--verde3),0 10px 24px rgba(22,163,74,.35)}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--verde3)}
+.btn.pulsa{animation:pulsa 2.2s ease-in-out infinite}
+@keyframes pulsa{0%,100%{scale:1}50%{scale:1.035}}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.bloco-cta{display:flex;flex-direction:column;align-items:center;margin-top:34px}
+.confia{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:14px;color:var(--tinta2)}
+.confia span::before{content:"✓ ";color:var(--verde);font-weight:700}
+
+/* topo */
+.topo{background:var(--tinta);color:var(--papel);padding:34px 0 60px;overflow:hidden;position:relative}
+.topo .pub{display:inline-block;background:var(--amar);color:var(--tinta);font-weight:700;font-size:14px;letter-spacing:.6px;text-transform:uppercase;border-radius:6px;padding:5px 10px;margin-bottom:18px}
+.topo-grade{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center}
+.topo h1{font-size:clamp(38px,7.6vw,68px);font-weight:900;letter-spacing:-1.4px}
+.topo h1 em{font-style:italic;color:var(--lar)}
+.topo .lead{color:#D9E1E6;margin:18px 0 26px}
+.topo .lead b{color:#fff}
+.topo .confia{justify-content:flex-start;color:#B9C6CE}
+.topo .bloco-cta{align-items:flex-start;margin-top:0}
+.pacote{position:relative;height:470px}
+.pacote img{position:absolute;border-radius:6px;box-shadow:0 26px 44px rgba(0,0,0,.5)}
+.pacote .p1{width:62%;left:18%;top:0;z-index:3;transform:rotate(2deg)}
+.pacote .p2{width:44%;left:0;top:120px;z-index:2;transform:rotate(-8deg)}
+.pacote .p3{width:44%;right:0;top:140px;z-index:1;transform:rotate(9deg)}
+.pacote .selo{position:absolute;z-index:4;right:2%;top:-6px;width:118px;height:118px;border-radius:50%;background:var(--amar);color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:13px;line-height:1.1;transform:rotate(10deg);box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.pacote .selo b{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1}
+
+/* dor */
+.dor{background:var(--papel)}
+.lista-dor{list-style:none;display:flex;flex-direction:column;gap:12px;margin:26px 0 0}
+.lista-dor li{background:#fff;border:1px solid var(--linha);border-left:6px solid var(--verm);border-radius:10px;padding:14px 18px;font-size:19px}
+.agita{margin-top:30px;background:var(--tinta);color:#fff;border-radius:16px;padding:24px 24px;font-size:20px}
+.agita b{color:var(--amar)}
+
+/* antes x depois */
+.av{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.av div{border-radius:16px;padding:22px}
+.av .sem{background:var(--verm2)} .av .com{background:var(--verde2)}
+.av h3{margin-bottom:12px}
+.av .sem h3{color:var(--verm)} .av .com h3{color:var(--verde3)}
+.av ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.av li{padding-left:28px;position:relative}
+.av .sem li::before{content:"✗";position:absolute;left:0;color:var(--verm);font-weight:700}
+.av .com li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+
+/* método */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.passo{background:var(--papel);border-radius:16px;padding:22px}
+.passo b{font-family:var(--serif);font-style:italic;font-size:48px;font-weight:900;line-height:1;display:block;color:var(--lar)}
+.passo h3{margin:6px 0}
+.passo p{color:var(--tinta2);font-size:17px}
+
+/* demonstração */
+.demo-s{background:var(--papel)}
+.demos{display:flex;flex-direction:column;gap:30px;margin-top:30px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.cupom{background:#fff;border:2px dashed var(--lar);border-radius:12px;padding:24px 20px 18px;position:relative}
+.cupom .t{position:absolute;top:-12px;left:14px;background:var(--papel);padding:0 8px;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--lar3)}
+.cupom h3{font-size:20px;margin-bottom:8px}
+.cupom p{font-size:17px}
+.tela{background:#fff;border:8px solid #15232C;border-radius:26px;padding:14px;font-size:15px;line-height:1.35;box-shadow:0 14px 26px rgba(30,52,66,.18)}
+.tela .ia{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--tinta2);font-size:13px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+.tela .ia i{width:20px;height:20px;border-radius:50%;background:var(--tinta);color:#fff;font-style:normal;font-size:9px;display:flex;align-items:center;justify-content:center}
+.tela div.b{background:#F6F3EE;border-radius:8px;padding:8px 10px;margin-top:6px}
+.tela div.b b{color:var(--lar3);font-size:13px;display:block}
+.tela div.b small{display:block;color:var(--tinta2);font-size:12.5px}
+.tempo{display:inline-block;margin-top:10px;background:var(--verde2);color:var(--verde3);font-weight:700;font-size:14px;border-radius:99px;padding:4px 12px}
+
+/* o que você recebe */
+.recebe{display:flex;flex-direction:column;gap:16px;margin-top:30px}
+.item{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(22,41,58,.06)}
+.item img{border-radius:6px;box-shadow:0 8px 16px rgba(22,41,58,.25)}
+.item .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:6px;background:var(--tinta);color:#fff}
+.item .tag.bonus{background:var(--lar)}
+.item h3{margin-bottom:6px}
+.item p{color:var(--tinta2);font-size:16px}
+.item .val{font-family:var(--serif);font-weight:900;font-size:24px;white-space:nowrap;text-align:right}
+.item .val small{display:block;font-family:var(--sans);font-weight:400;font-size:13px;color:var(--tinta2)}
+.inclui{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.inclui div{background:var(--papel);border-radius:12px;padding:14px;font-size:15px;color:var(--tinta2)}
+.inclui b{display:block;color:var(--tinta);font-size:16px}
+.soma{margin-top:22px;border-top:2px dashed var(--linha);padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px;flex-wrap:wrap}
+.soma b{font-family:var(--serif);font-size:30px}
+
+/* planos */
+.oferta{background:var(--tinta);color:var(--papel)}
+.oferta h2{color:#fff}
+.oferta .lead{color:#C9D4DB}
+.planos{display:grid;grid-template-columns:1fr 1.12fr;gap:22px;align-items:center;margin-top:34px}
+.plano{background:var(--branco);color:var(--tinta);border-radius:22px;padding:30px 24px;text-align:center;position:relative}
+.plano.top{border:4px solid var(--amar);padding:38px 26px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.plano .fita{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--amar);color:var(--tinta);font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;border-radius:99px;padding:6px 16px;white-space:nowrap}
+.plano h3{font-size:26px}
+.plano .sub{color:var(--tinta2);font-size:16px;margin-top:4px}
+.plano ul{list-style:none;text-align:left;margin:20px 0;display:flex;flex-direction:column;gap:9px;font-size:17px}
+.plano li{padding-left:28px;position:relative}
+.plano li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+.plano li.nao{color:#9AA3A9}
+.plano li.nao::before{content:"✗";color:#B9BFC3}
+.plano li.bn b{color:var(--lar3)}
+.de{font-size:17px;color:var(--tinta2)}
+.preco{font-family:var(--serif);font-weight:900;font-size:80px;line-height:1;margin:4px 0}
+.preco small{font-size:28px;vertical-align:30px;margin-right:4px}
+.plano .pix{font-size:15px;color:var(--tinta2);margin-bottom:18px}
+.plano .btn{max-width:none}
+.plano .btn.fraco{background:var(--tinta);box-shadow:0 6px 0 #0A1620;font-size:18px}
+.economia{display:inline-block;background:var(--verde2);color:var(--verde3);font-weight:700;border-radius:8px;padding:4px 10px;font-size:15px;margin-bottom:6px}
+.porreceita{font-family:var(--mao);font-size:25px;color:var(--lar3);margin:-2px 0 16px}
+
+/* garantia */
+.gar{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--papel);border-radius:22px;padding:30px}
+.gar .sel{width:150px;height:150px;border-radius:50%;background:var(--verde);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:14px;line-height:1.1;border:6px double #fff;box-shadow:0 0 0 4px var(--verde)}
+.gar .sel b{font-family:var(--serif);font-size:56px;font-weight:900;line-height:.9}
+.gar h2{font-size:clamp(28px,5vw,40px)}
+.gar p{color:var(--tinta2)}
+.gar p+p{margin-top:8px}
+
+/* depois e faq */
+.depois{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;counter-reset:d}
+.depois div{counter-increment:d;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:22px}
+.depois div::before{content:counter(d);display:flex;width:38px;height:38px;border-radius:50%;background:var(--tinta);color:#fff;font-family:var(--serif);font-weight:800;font-size:19px;align-items:center;justify-content:center;margin-bottom:10px}
+.depois span{color:var(--tinta2);font-size:16px}
+details{border-bottom:1px solid var(--linha);padding:4px 0}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;padding:16px 36px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;color:var(--lar);transition:transform .2s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--tinta2)}
+.final{background:var(--tinta);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final .lead{color:#C9D4DB;max-width:640px;margin:0 auto}
+.final .kitf{width:150px;margin:0 auto 14px}
+.final .confia{color:#B9C6CE}
+footer{padding:28px 0 120px;font-size:13px;color:var(--tinta2);text-align:center;background:var(--tinta);color:#8EA0AC}
+
+/* barra fixa no celular */
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);box-shadow:0 -8px 24px rgba(22,41,58,.12);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;z-index:19;transform:translateY(110%);transition:transform .25s ease}
+.barra.on{transform:none}
+.barra p{font-size:13px;line-height:1.2;flex:1;color:var(--tinta2)}
+.barra p b{font-family:var(--serif);font-size:22px;color:var(--tinta)}
+.barra .btn{font-size:16px;padding:12px 16px;min-height:50px;width:auto;box-shadow:0 4px 0 var(--verde3)}
+
+@media (max-width:820px){
+  body{font-size:17px}
+  section{padding:50px 0}
+  .topo{padding-top:26px}
+  .topo-grade,.demo,.av,.planos,.gar{grid-template-columns:1fr}
+  .topo-grade .pacote{order:-1;height:330px;max-width:330px;width:100%;margin:0 auto 22px}
+  .pacote .selo{width:92px;height:92px;font-size:11px;right:0}
+  .pacote .selo b{font-size:24px}
+  .topo .bloco-cta{align-items:stretch}
+  .topo .confia{justify-content:center}
+  .passos,.depois{grid-template-columns:1fr}
+  .item{grid-template-columns:84px 1fr;gap:14px}
+  .item .val{grid-column:2;text-align:left;font-size:20px}
+  .item .val small{display:inline;margin-left:6px}
+  .inclui{grid-template-columns:1fr 1fr}
+  .planos .plano.top{order:-1}
+  .gar{text-align:center;justify-items:center;padding:26px 20px}
+  .barra{display:flex}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="lanc"><b>LANÇAMENTO</b>Preço especial só para as 30 primeiras vendas. Depois, sobe.</div>
+
+<!-- 1. TOPO -->
+<header class="topo">
+  <div class="w topo-grade">
+    <div>
+      <span class="pub">Para quem nunca usou IA (ou usou e travou)</span>
+      <h1>Use o ChatGPT e o Gemini <em>grátis</em> a seu favor em 1 tarde.</h1>
+      <p class="lead">São <b>30 pedidos prontos para copiar e colar</b>: e-mail difícil, cardápio da semana, conta de luz, lição dos filhos, post do seu negócio. Você troca 2 ou 3 palavras e a IA faz em 2 minutos. <b>Sem assinatura, sem palavra difícil.</b></p>
+      <div class="bloco-cta">
+        <a class="btn pulsa" href="#oferta" id="ir-topo">Quero aprender hoje<small>a partir de R$ 27 · pagamento único</small></a>
+        <div class="confia"><span>Acesso na hora</span><span>Pix ou cartão</span><span>7 dias de garantia</span></div>
+      </div>
+    </div>
+    <div class="pacote" aria-hidden="true">
+      <img class="p1" src="img/capa.webp" alt="" width="1075" height="1521">
+      <img class="p2" src="img/bonus-fotos.webp" alt="" width="662" height="936">
+      <img class="p3" src="img/bonus-golpe.webp" alt="" width="662" height="936">
+      <div class="selo"><b>+2</b>bônus no<br>Completo</div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. DOR -->
+<section class="dor">
+  <div class="w estreito">
+    <span class="kick">Seja sincero</span>
+    <h2>Quantas dessas já aconteceram com você?</h2>
+    <ul class="lista-dor">
+      <li>Abriu o ChatGPT, ficou olhando a tela e não sabia o que digitar.</li>
+      <li>Perguntou alguma coisa e veio uma resposta genérica que não servia pra nada.</li>
+      <li>Viu todo mundo falando de IA e sentiu que ficou pra trás.</li>
+      <li>Ficou com medo de ter que pagar assinatura ou de cair em golpe.</li>
+      <li>Perdeu 1 hora num e-mail, numa planilha ou num texto que a IA faria em 2 minutos.</li>
+    </ul>
+    <p class="agita">Enquanto você trava, tem gente resolvendo em 2 minutos o que leva a sua tarde inteira. <b>A diferença não é inteligência nem idade. É saber pedir.</b> E isso se aprende numa tarde.</p>
+  </div>
+</section>
+
+<!-- 3. ANTES E DEPOIS -->
+<section>
+  <div class="w">
+    <div class="c"><span class="kick">O que muda</span>
+    <h2>A sua semana sem o guia e com o guia</h2></div>
+    <div class="av">
+      <div class="sem"><h3>Sem saber pedir</h3><ul>
+        <li>"Me ajuda com um e-mail" e vem um texto robótico</li>
+        <li>Desiste na terceira tentativa</li>
+        <li>Acha que a IA "não é pra você"</li>
+        <li>Paga assinatura achando que o grátis é fraco</li>
+        <li>Acredita em tudo o que ela responde</li></ul></div>
+      <div class="com"><h3>Com as 30 receitas</h3><ul>
+        <li>Copia o pedido, troca o que está em laranja e pronto</li>
+        <li>Acerta de primeira, e sabe consertar quando não acerta</li>
+        <li>Usa no trabalho, em casa, com os filhos e no negócio</li>
+        <li>Faz tudo na versão grátis do ChatGPT e do Gemini</li>
+        <li>Confere a resposta em 5 perguntas e não cai em erro</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DEMONSTRAÇÃO -->
+<section class="demo-s" id="metodo">
+  <div class="w">
+    <span class="kick">Veja por dentro: 3 das 30 receitas</span>
+    <h2>Copie, troque o que está em laranja e mande.</h2>
+    <p class="lead">Cada página do guia tem o pedido pronto e o tipo de resposta que vai aparecer no seu celular.</p>
+    <div class="demos">
+      <div class="demo">
+        <div class="cupom"><span class="t">✂ receita 01 · trabalho</span><h3>E-mail difícil sem passar nervoso</h3>
+          <p>Sou <span class="campo">assistente administrativa</span>. Preciso escrever um e-mail para <span class="campo">o meu chefe</span> pedindo <span class="campo">para adiar a entrega do relatório para sexta</span>. Quero um tom educado e firme, sem pedir desculpas demais. Escreva em até 6 linhas, com um assunto curto e duas opções de despedida.</p>
+          <span class="tempo">⏱ antes: 40 min · com o pedido: 2 min</span></div>
+        <div class="tela"><div class="ia"><i>IA</i>exemplo de resposta</div>
+          <div class="b"><b>Assunto</b>Novo prazo do relatório: sexta-feira</div>
+          <div class="b"><b>Abertura</b>Bom dia! Escrevo sobre o relatório do mês.</div>
+          <div class="b"><b>Pedido</b>Para entregar com os números certos, preciso até sexta.<small>explica o motivo, sem drama</small></div>
+          <div class="b"><b>Despedida</b>Posso mandar uma prévia na quarta. Pode ser?</div></div>
+      </div>
+      <div class="demo">
+        <div class="cupom"><span class="t">✂ receita 08 · casa e dinheiro</span><h3>Almoço com o que já tem na geladeira</h3>
+          <p>Tenho estes ingredientes em casa: <span class="campo">ovos, arroz, frango, tomate, batata e cenoura</span>. Monte um cardápio de almoço para <span class="campo">3</span> dias, para <span class="campo">2</span> pessoas, usando o máximo do que eu já tenho. Para cada dia, diga o prato, o tempo de preparo e o que falta comprar.</p>
+          <span class="tempo">⏱ fim do "o que eu faço de almoço?"</span></div>
+        <div class="tela"><div class="ia"><i>IA</i>exemplo de resposta</div>
+          <div class="b"><b>Dia 1</b>Frango ensopado com batata e cenoura<small>40 min · falta: cebola e alho</small></div>
+          <div class="b"><b>Dia 2</b>Arroz de forno com frango desfiado<small>35 min · falta: queijo ralado</small></div>
+          <div class="b"><b>Dia 3</b>Omelete de forno com legumes<small>25 min · falta: nada</small></div></div>
+      </div>
+      <div class="demo">
+        <div class="cupom"><span class="t">✂ receita 29 · celular</span><h3>Entender uma conta ou um boleto</h3>
+          <p>Vou mandar a foto da minha <span class="campo">conta de luz</span>, sem nome e sem endereço. Explique em português simples cada valor cobrado, o que é <span class="campo">bandeira tarifária</span> e por que a conta pode ter subido em relação ao <span class="campo">mês passado</span>. Use só o que está na foto.</p>
+          <span class="tempo">⏱ tira a foto e entende na hora</span></div>
+        <div class="tela"><div class="ia"><i>IA</i>exemplo de resposta</div>
+          <div class="b"><b>Consumo</b>Você usou 210 kWh. kWh mede a energia gasta.<small>número de exemplo, lido da foto</small></div>
+          <div class="b"><b>Bandeira</b>Taxa extra quando gerar energia fica mais caro.</div>
+          <div class="b"><b>Por que subiu</b>Consumo maior que no mês passado e bandeira mais cara.</div></div>
+      </div>
+    </div>
+    <div class="bloco-cta"><a class="btn" href="#oferta" id="ir-demo">Quero as 30 receitas<small>a partir de R$ 27</small></a></div>
+  </div>
+</section>
+
+<!-- 5. MÉTODO -->
+<section>
+  <div class="w">
+    <span class="kick">O método do guia</span>
+    <h2>3 passos que servem pra qualquer coisa: Pede · Confere · Usa</h2>
+    <div class="passos">
+      <div class="passo"><b>1</b><h3>Pede</h3><p>A fórmula em 4 partes: quem você é, o que quer, para quem e como quer a resposta.</p></div>
+      <div class="passo"><b>2</b><h3>Confere</h3><p>5 perguntas rápidas para saber se a resposta presta. A IA erra com confiança, e você vai perceber.</p></div>
+      <div class="passo"><b>3</b><h3>Usa</h3><p>Copia, ajusta e pede de novo do seu jeito: "mais curto", "mais simples", "com exemplo".</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TUDO O QUE VOCÊ RECEBE -->
+<section class="demo-s">
+  <div class="w estreito">
+    <div class="c"><span class="kick">Tudo o que você recebe</span>
+    <h2>O guia completo e mais 2 bônus</h2></div>
+    <div class="recebe">
+      <div class="item"><img src="img/capa.webp" alt="Capa do guia IA do Zero em 1 Tarde" width="1075" height="1521" loading="lazy">
+        <div><span class="tag">Guia principal · 49 páginas</span><h3>IA do Zero em 1 Tarde</h3><p>A primeira hora (conta, 1ª conversa, voz e câmera), o método, as 30 receitas por assunto, o roteiro de 7 dias e o Assistente do Kit.</p></div>
+        <div class="val">R$ 27</div></div>
+      <div class="inclui">
+        <div><b>30 receitas</b>trabalho, casa, filhos, saúde, negócio e celular</div>
+        <div><b>Roteiro de 7 dias</b>uma tarefa por dia até virar costume</div>
+        <div><b>Assistente do Kit</b>um pedido que vira seu professor particular</div>
+        <div><b>Letra grande</b>lê no celular ou imprime</div>
+      </div>
+      <div class="item"><img src="img/bonus-fotos.webp" alt="Capa do bônus Fotos com IA" width="662" height="936" loading="lazy">
+        <div><span class="tag bonus">Bônus 1 · 25 páginas</span><h3>Fotos com IA</h3><p>50 pedidos para criar foto de perfil, de família, de produto e cartão de data especial a partir da sua foto, no ChatGPT ou no Gemini grátis.</p></div>
+        <div class="val">R$ 9,90<small>vendido à parte</small></div></div>
+      <div class="item"><img src="img/bonus-golpe.webp" alt="Capa do bônus IA sem cair em golpe" width="662" height="936" loading="lazy">
+        <div><span class="tag bonus">Bônus 2 · 17 páginas</span><h3>IA sem cair em golpe</h3><p>Voz clonada de parente pedindo Pix, falso suporte, app falso e "curso milagroso". Como reconhecer e o que fazer se cair.</p></div>
+        <div class="val">R$ 7,90<small>vendido à parte</small></div></div>
+    </div>
+    <div class="soma"><span>Tudo separado sairia</span><b class="risc">R$ 44,70</b></div>
+    <div class="soma" style="border:0;padding-top:4px"><span><b style="font-size:inherit;font-family:inherit">No plano Completo, hoje:</b></span><b style="color:var(--verde3)">R$ 37</b></div>
+    <div class="bloco-cta"><a class="btn" href="#oferta" id="ir-recebe">Ver os planos<small>pagamento único · acesso na hora</small></a></div>
+  </div>
+</section>
+
+<!-- 7. PLANOS -->
+<section class="oferta" id="oferta">
+  <div class="w">
+    <div class="c"><span class="kick" style="color:var(--amar)">Preço de lançamento · só para as 30 primeiras vendas</span>
+    <h2>Escolha o seu plano</h2>
+    <p class="lead">Pagamento único. Nada de mensalidade. Acesso no seu e-mail logo depois do pagamento.</p></div>
+    <div class="planos">
+      <div class="plano">
+        <h3>Só o guia</h3>
+        <p class="sub">Para começar do zero</p>
+        <ul>
+          <li>Guia IA do Zero em 1 Tarde (49 p.)</li>
+          <li>30 receitas de pedidos</li>
+          <li>Roteiro de 7 dias</li>
+          <li>Assistente do Kit</li>
+          <li class="nao">Bônus Fotos com IA</li>
+          <li class="nao">Bônus IA sem cair em golpe</li>
+        </ul>
+        <div class="preco"><small>R$</small>27</div>
+        <p class="pix">no Pix ou no cartão</p>
+        <a class="btn fraco compra" data-plano="basico" id="buy-basico" href="#oferta">Quero só o guia</a>
+      </div>
+      <div class="plano top">
+        <span class="fita">★ Recomendado</span>
+        <h3>Completo</h3>
+        <p class="sub">O guia e os 2 bônus</p>
+        <ul>
+          <li>Guia IA do Zero em 1 Tarde (49 p.)</li>
+          <li>30 receitas de pedidos</li>
+          <li>Roteiro de 7 dias</li>
+          <li>Assistente do Kit</li>
+          <li class="bn"><b>+ Bônus:</b> Fotos com IA (50 pedidos)</li>
+          <li class="bn"><b>+ Bônus:</b> IA sem cair em golpe</li>
+        </ul>
+        <p class="de">de <span class="risc">R$ 44,70</span> por</p>
+        <div class="preco"><small>R$</small>37</div>
+        <span class="economia">Você economiza R$ 7,70</span>
+        <p class="porreceita">são 3 guias, menos que uma pizza</p>
+        <a class="btn pulsa compra" data-plano="completo" id="buy-completo" href="#oferta">Quero o Completo<small>R$ 37 · pagamento único</small></a>
+      </div>
+    </div>
+    <div class="confia" style="color:#B9C6CE;margin-top:22px"><span>Compra segura pela Cakto</span><span>Pix ou cartão</span><span>7 dias de garantia</span></div>
+  </div>
+</section>
+
+<!-- 8. GARANTIA -->
+<section>
+  <div class="w">
+    <div class="gar">
+      <div class="sel"><b>7</b>dias de<br>garantia</div>
+      <div>
+        <h2>Risco zero para você</h2>
+        <p>Compre, leia e teste as receitas. Se em até 7 dias achar que não valeu, pede o reembolso pela plataforma de pagamento e recebe o dinheiro de volta. Sem pergunta e sem burocracia.</p>
+        <p><b>Segurança:</b> o Kit nunca pede senha e nunca cobra fora do checkout oficial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. DEPOIS DA COMPRA -->
+<section class="demo-s">
+  <div class="w">
+    <span class="kick">Depois da compra</span>
+    <h2>Em 10 minutos você faz o seu 1º pedido.</h2>
+    <div class="depois">
+      <div><h3>Chega o e-mail</h3><span>Logo depois do pagamento, com o acesso aos PDFs.</span></div>
+      <div><h3>Abre o guia</h3><span>No celular mesmo. Comece pela página "Sua tarde com o Kit".</span></div>
+      <div><h3>Faz o 1º pedido</h3><span>Copie a primeira receita, troque o que está em laranja e mande.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. DÚVIDAS -->
+<section>
+  <div class="w estreito">
+    <span class="kick">Dúvidas</span>
+    <h2>Perguntas que todo mundo faz</h2>
+    <details><summary>Preciso assinar o ChatGPT?</summary><p>Não. Todas as receitas foram feitas para a versão grátis do ChatGPT e do Gemini. O guia explica o limite do grátis e quando, talvez um dia, valeria pagar.</p></details>
+    <details><summary>Tenho 60 anos e não sou de tecnologia. Consigo?</summary><p>Consegue. O guia foi feito para quem está começando: letra grande, um passo por vez, sem palavra difícil. Se você manda mensagem no WhatsApp, já sabe o suficiente.</p></details>
+    <details><summary>Qual a diferença entre os planos?</summary><p>O "Só o guia" traz o guia completo com as 30 receitas. O "Completo" traz o mesmo guia e mais 2 bônus: Fotos com IA (50 pedidos) e IA sem cair em golpe. Separados, os 3 custariam R$ 44,70.</p></details>
+    <details><summary>Como eu recebo?</summary><p>São PDFs. Depois do pagamento, chega um e-mail com o acesso. Dá para ler no celular, no computador ou imprimir.</p></details>
+    <details><summary>Por que o preço vai subir?</summary><p>Este é o preço de lançamento. Depois das 30 primeiras vendas, o preço sobe.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso pela plataforma de pagamento e recebe o dinheiro de volta.</p></details>
+    <details><summary>Isso vai me fazer ganhar dinheiro?</summary><p>Não é essa a promessa. O guia é para você usar a IA no dia a dia e ganhar tempo. Desconfie de quem promete dinheiro fácil com IA: o bônus 2 até ensina a reconhecer esse golpe.</p></details>
+  </div>
+</section>
+
+<!-- 11. CHAMADA FINAL -->
+<section class="final">
+  <div class="w">
+    <img class="kitf" src="img/kit-frente.webp" alt="O Kit, um cubo laranja sorrindo" width="420" height="373" loading="lazy">
+    <h2>Daqui a 1 tarde, você já usa IA.</h2>
+    <p class="lead">Ou continua olhando a tela sem saber o que digitar. O preço de lançamento vale só para as 30 primeiras vendas.</p>
+    <div class="bloco-cta"><a class="btn pulsa" href="#oferta" id="ir-fim">Quero começar hoje<small>a partir de R$ 27 · 7 dias de garantia</small></a>
+      <div class="confia"><span>Acesso na hora</span><span>Pix ou cartão</span><span>Pagamento único</span></div></div>
+  </div>
+</section>
+
+<footer><div class="w">Guia do Kit · @okit.ia · Produto independente, sem vínculo com a OpenAI, o Google ou a Anthropic. ChatGPT e Gemini são marcas dos seus donos. Resultados dependem do uso de cada pessoa.</div></footer>
+
+<div class="barra" id="barra"><p><b>R$ 37</b> Completo<br>ou R$ 27 só o guia</p><a class="btn" href="#oferta" id="ir-barra">Ver planos</a></div>
+
+<script>
+// botões de compra: cada plano vai para o seu checkout (quando o link existir)
+document.querySelectorAll("a.compra").forEach(function(a){
+  var url = a.dataset.plano === "completo" ? window.CHECKOUT_COMPLETO : window.CHECKOUT_BASICO;
+  if (url && url.indexOf("http") === 0) a.href = url + location.search; // leva as UTMs junto
+});
+// barra fixa no celular: aparece depois do topo e some nos planos
+(function(){var b=document.getElementById("barra"),topo=document.querySelector(".topo"),of=document.getElementById("oferta");if(!("IntersectionObserver" in window))return;
+  var vTopo=true,vOf=false;function up(){b.classList.toggle("on",!vTopo&&!vOf)}
+  new IntersectionObserver(function(e){vTopo=e[0].isIntersecting;up()}).observe(topo);
+  new IntersectionObserver(function(e){vOf=e[0].isIntersecting;up()}).observe(of);})();
+</script>
+
+<!-- RASTREIO DE VISITAS (Supabase, tabela kit_eventos): o mesmo da página do Kit Skill.
+     Grava só visita, rolagem, seções vistas, clique em comprar e tempo. Nada pessoal. A chave é pública (só insere). -->
+<script>
+(function(){
+  var URL_SB="https://ddbrfpqhhhvbbrphuarw.supabase.co/rest/v1/kit_eventos", KEY="sb_publishable_jdC-KYlGTxblsJdB_K-_gg_2uLWTA2y";
+  function id(k){var v;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}}catch(e){v="sem-storage"}return v}
+  var vis=id("kit_vis"), ses=Math.random().toString(36).slice(2), t0=Date.now(), feitos={};
+  var q=new URLSearchParams(location.search), ref=document.referrer||"";
+  var origem=q.get("utm_source")||q.get("o")||(/instagram/i.test(ref+navigator.userAgent)?"instagram":/tiktok|musical_ly|bytedance/i.test(ref+navigator.userAgent)?"tiktok":/facebook|fban|fbav/i.test(ref+navigator.userAgent)?"facebook":ref?ref.split("/")[2]:"direto");
+  var aparelho=/mobi|android|iphone/i.test(navigator.userAgent)?"celular":"computador";
+  if(location.protocol==="file:")return; // não grava quando abre o arquivo local
+  function envia(evento,detalhe){
+    try{fetch(URL_SB,{method:"POST",keepalive:true,headers:{"apikey":KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify({visitante:vis,sessao:ses,evento:evento,detalhe:detalhe||null,pagina:location.pathname,origem:origem,aparelho:aparelho})}).catch(function(){})}catch(e){}
+  }
+  function uma(evento,detalhe){var k=evento+(detalhe||"");if(feitos[k])return;feitos[k]=1;envia(evento,detalhe)}
+  uma("visita");
+  addEventListener("scroll",function(){var h=document.documentElement,p=(h.scrollTop+innerHeight)/h.scrollHeight*100;
+    [25,50,75,100].forEach(function(m){if(p>=m-2)uma("rolou",m+"%")})},{passive:true});
+  if("IntersectionObserver" in window){var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)uma("viu",e.target.id)})},{rootMargin:"-45% 0px -45% 0px"});
+    ["metodo","oferta"].forEach(function(s){var el=document.getElementById(s);if(el)ob.observe(el)})}
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.compra,a[id^=ir-]");if(a)envia(a.classList.contains("compra")?"clicou_comprar":"clicou_cta",a.id.replace(/^(buy|ir)-/,""))});
+  addEventListener("pagehide",function(){uma("saiu",Math.round((Date.now()-t0)/1000)+"s")});
+})();
+</script>
+</body>
+</html>
