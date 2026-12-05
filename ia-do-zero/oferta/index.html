@@ -86,6 +86,21 @@ cakto-upsell-reject::part(button){background:transparent;color:#6B7780;font-fami
 .cmp b{display:block;margin-bottom:4px}
 .rod{padding:26px 0 40px;text-align:center;font-size:13px;color:#7A858C}
 
+/* botão extra no fim de cada seção */
+.mais{display:flex;flex-direction:column;align-items:center;margin-top:26px;text-align:center}
+.mais p{font-size:14px;color:var(--tinta2);margin-top:10px}
+.topo .mais{align-items:flex-start;text-align:left}
+.topo .mais p{color:#B9C6CE}
+/* barra fixa no celular */
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tinta);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.25);
+  display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s ease}
+.fixa.on{transform:none}
+.fixa .pr{color:#fff;font-family:var(--serif);font-weight:900;font-size:26px;line-height:1;white-space:nowrap}
+.fixa .pr small{display:block;font-family:var(--sans);font-size:12px;font-weight:400;color:#B9C6CE}
+.fixa cakto-upsell-buttons{flex:1}
+.fixa cakto-upsell-accept::part(button){font-size:16px;padding:12px 14px;min-height:52px;box-shadow:0 4px 0 var(--verde3);animation:none}
+@media (max-width:640px){.fixa{display:flex}body{padding-bottom:84px}}
+
 @media (max-width:640px){
   .topo-grade{grid-template-columns:1fr}
   .topo-grade img{max-width:190px;margin:4px auto 0;order:-1}
@@ -105,6 +120,7 @@ cakto-upsell-reject::part(button){background:transparent;color:#6B7780;font-fami
         <h1>Quer os pedidos prontos da <em>sua profissão?</em></h1>
         <p class="lead">O guia ensina a pedir. Este kit já traz <b>100 pedidos escritos para 20 profissões</b>. Você acha a sua, troca o que está entre colchetes e cola no ChatGPT ou no Gemini grátis.</p>
         <div class="nums"><div><b>100</b>pedidos</div><div><b>20</b>profissões</div><div><b>3</b>assistentes</div></div>
+    <div class="mais"><cakto-upsell-buttons><cakto-upsell-accept bg-color="#16A34A" text-color="#ffffff" upsell-accept-url="members_area" offer-id="3f9mcq8" app-base-url="https://app.cakto.com.br" offer-type="upsell" upsell-reject-url="members_area">SIM, QUERO POR R$ 47</cakto-upsell-accept></cakto-upsell-buttons><p>Vai junto com o seu guia, na mesma área de membros.</p></div>
       </div>
       <img src="../img/kit-100-profissoes.jpg" alt="Capa do Kit 100 pedidos por profissão" width="496" height="702">
     </div>
@@ -133,6 +149,7 @@ cakto-upsell-reject::part(button){background:transparent;color:#6B7780;font-fami
       <div class="a"><b>Sem o kit</b>"Escreva uma mensagem para minha cliente." A IA não sabe quem você é nem o que precisa.</div>
       <div class="b"><b>Com o kit</b>O pedido já diz a profissão, o tom e o formato. Você só troca o que está entre colchetes.</div>
     </div>
+    <div class="mais"><cakto-upsell-buttons><cakto-upsell-accept bg-color="#16A34A" text-color="#ffffff" upsell-accept-url="members_area" offer-id="3f9mcq8" app-base-url="https://app.cakto.com.br" offer-type="upsell" upsell-reject-url="members_area">SIM, QUERO OS 100 PEDIDOS POR R$ 47</cakto-upsell-accept></cakto-upsell-buttons><p>R$ 47 · pagamento único · 7 dias de garantia</p></div>
   </div>
 </section>
 
@@ -145,6 +162,7 @@ cakto-upsell-reject::part(button){background:transparent;color:#6B7780;font-fami
       <p class="pedido">"Sou cabeleireira. Escreva uma mensagem curta de WhatsApp para lembrar a cliente do horário de <span class="campo">[amanhã às 14h]</span> e pedir que avise se não puder vir. Tom carinhoso, sem cobrar."</p>
     </div>
     <p class="mao">Troca o colchete, cola e pronto.</p>
+    <div class="mais"><cakto-upsell-buttons><cakto-upsell-accept bg-color="#16A34A" text-color="#ffffff" upsell-accept-url="members_area" offer-id="3f9mcq8" app-base-url="https://app.cakto.com.br" offer-type="upsell" upsell-reject-url="members_area">QUERO OS 100 PEDIDOS PRONTOS</cakto-upsell-accept></cakto-upsell-buttons><p>R$ 47 · pagamento único · 7 dias de garantia</p></div>
   </div>
 </section>
 
@@ -159,6 +177,7 @@ cakto-upsell-reject::part(button){background:transparent;color:#6B7780;font-fami
       <div class="grupo"><h3>Comércio</h3><p>Vendedora, confeiteira, dona de loja, corretor de imóveis, social media.</p></div>
     </div>
     <p class="fora">Sua profissão não está aqui? O kit ensina a adaptar qualquer pedido com 3 trocas.</p>
+    <div class="mais"><cakto-upsell-buttons><cakto-upsell-accept bg-color="#16A34A" text-color="#ffffff" upsell-accept-url="members_area" offer-id="3f9mcq8" app-base-url="https://app.cakto.com.br" offer-type="upsell" upsell-reject-url="members_area">QUERO OS PEDIDOS DA MINHA PROFISSÃO</cakto-upsell-accept></cakto-upsell-buttons><p>R$ 47 · pagamento único · 7 dias de garantia</p></div>
   </div>
 </section>
 
@@ -170,6 +189,7 @@ cakto-upsell-reject::part(button){background:transparent;color:#6B7780;font-fami
       <li><b>Professor particular avançado</b>Mede o seu nível, monta um plano e só avança quando você aprendeu.</li>
       <li><b>Revisor de mensagens</b>Qualquer mensagem sai educada, clara e curta antes de você enviar.</li>
     </ul>
+    <div class="mais"><cakto-upsell-buttons><cakto-upsell-accept bg-color="#16A34A" text-color="#ffffff" upsell-accept-url="members_area" offer-id="3f9mcq8" app-base-url="https://app.cakto.com.br" offer-type="upsell" upsell-reject-url="members_area">SIM, QUERO OS 100 PEDIDOS POR R$ 47</cakto-upsell-accept></cakto-upsell-buttons><p>R$ 47 · pagamento único · 7 dias de garantia</p></div>
   </div>
 </section>
 
@@ -189,7 +209,14 @@ cakto-upsell-reject::part(button){background:transparent;color:#6B7780;font-fami
 
 <footer class="rod"><div class="w">Kit IA · Produto independente, sem vínculo com a OpenAI ou o Google. ChatGPT e Gemini são marcas dos seus donos.</div></footer>
 
+<div class="fixa" id="fixa" aria-label="Comprar o kit"><div class="pr">R$ 47<small>pagamento único</small></div><cakto-upsell-buttons><cakto-upsell-accept bg-color="#16A34A" text-color="#ffffff" upsell-accept-url="members_area" offer-id="3f9mcq8" app-base-url="https://app.cakto.com.br" offer-type="upsell" upsell-reject-url="members_area">SIM, EU QUERO</cakto-upsell-accept></cakto-upsell-buttons></div>
+
 <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+
+<script>
+(function(){var f=document.getElementById("fixa"),b=document.querySelector(".compra");if(!f||!b)return;
+  addEventListener("scroll",function(){f.classList.toggle("on",b.getBoundingClientRect().bottom<0)},{passive:true})})();
+</script>
 
 <!-- RASTREIO (Supabase, tabela kit_eventos): visita e clique nos botões do upsell. Nada pessoal. -->
 <script>
