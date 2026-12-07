@@ -493,5 +493,22 @@ document.querySelectorAll("a.compra").forEach(function(a){
   addEventListener("pagehide",function(){uma("saiu",Math.round((Date.now()-t0)/1000)+"s")});
 })();
 </script>
+
+<!-- PIXEL DA META: conjunto "Kit IA - IA do Zero" (1708507290862576), portfólio KIT IA.
+     Aqui só PageView e ViewContent (quando os planos aparecem). InitiateCheckout e Purchase
+     vêm do pixel configurado na Cakto, no checkout, para não contar em dobro. -->
+<script>
+(function(){
+  if(location.protocol==="file:")return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','1708507290862576');
+  fbq('track','PageView');
+  var of=document.getElementById("oferta"),feito=false;
+  if(of&&"IntersectionObserver" in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!feito){feito=true;
+    fbq('track','ViewContent',{content_name:'IA do Zero em 1 Tarde',value:27,currency:'BRL'});o.disconnect()}}).observe(of)}
+})();
+</script>
 </body>
 </html>
