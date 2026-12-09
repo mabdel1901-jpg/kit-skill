@@ -1,0 +1,25 @@
+# Mantém o Supabase (contador de visitas das páginas) acordado.
+# O plano grátis pausa o projeto depois de 7 dias sem uso; aqui ele recebe uma consulta a cada 3 dias.
+# A consulta só tenta ler (a chave pública não pode ler e recebe "sem permissão") e não grava nada na tabela.
+name: Supabase acordado
+
+on:
+  schedule:
+    - cron: "0 12 */3 * *"   # 09:00 de Brasília, nos dias 1, 4, 7, ... de cada mês
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta o Supabase
+        run: |
+          code=$(curl -s -o resposta.txt -w "%{http_code}" \
+            "https://ddbrfpqhhhvbbrphuarw.supabase.co/rest/v1/kit_eventos?select=evento&limit=1" \
+            -H "apikey: sb_publishable_jdC-KYlGTxblsJdB_K-_gg_2uLWTA2y")
+          echo "HTTP $code"; cat resposta.txt; echo
+          # 401 com o código 42501 = o banco respondeu "sem permissão de leitura": está acordado.
+          if [ "$code" != "200" ] && ! grep -q 42501 resposta.txt; then
+            echo "::error::Supabase respondeu $code. Talvez esteja pausado: reativar em https://supabase.com/dashboard/project/ddbrfpqhhhvbbrphuarw"
+            exit 1
+          fi
